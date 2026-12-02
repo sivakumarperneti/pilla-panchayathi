@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilla Panchayathi — Continuity Reel Studio</title>
+  <style>
+    :root {
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --bg: #070b14;
+      --panel: rgba(17, 24, 39, 0.72);
+      --panel-border: rgba(255, 255, 255, 0.12);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --input-bg: rgba(15, 23, 42, 0.85);
+    }
+
+    [data-mode="light"] {
+      --bg: #eef2f7;
+      --panel: rgba(255, 255, 255, 0.78);
+      --panel-border: rgba(15, 23, 42, 0.12);
+      --text: #111827;
+      --muted: #4b5563;
+      --input-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    [data-theme="emerald"] { --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.18); }
+    [data-theme="violet"]  { --accent: #8b5cf6; --accent-soft: rgba(139, 92, 246, 0.18); }
+    [data-theme="amber"]   { --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.18); }
+    [data-theme="sky"]     { --accent: #0ea5e9; --accent-soft: rgba(14, 165, 233, 0.18); }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, var(--accent-soft), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .glass {
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.01em;
+    }
+
+    .title p {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      border: 1px solid var(--panel-border);
+      background: var(--input-bg);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--panel-border);
+      background: var(--input-bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      background: var(--accent);
+      color: #04110b;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--panel-border);
+      font-weight: 600;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .char-card {
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .char-preview {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.25);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .segment-box {
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+      white-space: pre-wrap;
+    }
+
+    video.clip-player {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      margin-top: 10px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar & Theme/Mode Switchers -->
+    <div class="glass topbar">
+      <div class="title">
+        <h1>Pilla Panchayathi — 9:16 Continuity Studio</h1>
+        <p>4-Pillar Script Lock • Character Portraits • Scene Stills • Multi-Clip Chain & Stitch</p>
+      </div>
+      <div class="controls-row">
+        <button class="pill theme-btn active" data-theme="emerald">Emerald</button>
+        <button class="pill theme-btn" data-theme="violet">Violet</button>
+        <button class="pill theme-btn" data-theme="amber">Amber</button>
+        <button class="pill theme-btn" data-theme="sky">Sky</button>
+        <button class="pill" id="modeToggle">Light / Dark</button>
+      </div>
+    </div>
+
+    <!-- Step 0: Local API Keys -->
+    <div class="glass">
+      <h2>0. Private API Keys (Saved Locally in Your Browser Only)</h2>
+      <div class="grid-3">
+        <div>
+          <label for="geminiKey">Google Gemini API Key</label>
+          <input type="password" id="geminiKey" placeholder="AIza..." />
+        </div>
+        <div>
+          <label for="openaiKey">OpenAI API Key (Optional for Script)</label>
+          <input type="password" id="openaiKey" placeholder="sk-..." />
+        </div>
+        <div>
+          <label for="scriptProvider">Script Engine</label>
+          <select id="scriptProvider">
+            <option value="gemini">Gemini API (gemini-4-hydrogen)</option>
+            <option value="openai">OpenAI API (gpt-4o-mini)</option>
+          </select>
+        </div>
+      </div>
+      <div class="controls-row" style="margin-top: 12px;">
+        <button class="btn" id="saveKeysBtn">Save Keys Locally</button>
+        <button class="btn secondary" id="clearKeysBtn">Clear Keys</button>
+        <span class="status" id="keyStatus">Keys are stored in browser localStorage and never uploaded to GitHub.</span>
+      </div>
+    </div>
+
+    <!-- Step 1: Locked Cast & Environment -->
+    <div class="glass">
+      <h2>1. Cast & Environment Lock (Four Locking Pillars)</h2>
+      <div class="grid-3">
+        <div class="char-card">
+          <label>Chitti Sarpanch Portrait</label>
+          <input type="file" accept="image/*" id="sarpanchFile" />
+          <img id="sarpanchPreview" class="char-preview" alt="Sarpanch preview" />
+        </div>
+        <div class="char-card">
+          <label>Bujji Portrait</label>
+          <input type="file" accept="image/*" id="bujjiFile" />
+          <img id="bujjiPreview" class="char-preview" alt="Bujji preview" />
+        </div>
+        <div class="char-card">
+          <label>Bava Portrait</label>
+          <input type="file" accept="image/*" id="bavaFile" />
+          <img id="bavaPreview" class="char-preview" alt="Bava preview" />
+        </div>
+      </div>
+      <div style="margin-top: 14px;">
+        <label for="envLock">Environment & Continuity Lock (Pillar 2 & 3)</label>
+        <textarea id="envLock">Sunny Telugu village rachabanda under a massive banyan tree in warm morning light, wooden table with a gavel, vertical 9:16 framing. Each clip continues seamlessly from the previous shot's ending camera angle, lighting, and character state without snapping or resetting outfits.</textarea>
+      </div>
+    </div>
+
+    <!-- Step 2: Episode Idea -> 3 Sequential Prompts -->
+    <div class="glass">
+      <h2>2. Generate 3-Part Continuous Script & Prompts</h2>
+      <label for="episodeIdea">Episode Topic / Telugu Comedy Idea</label>
+      <input type="text" id="episodeIdea" value="Salary credited in the morning and vanished in 5 minutes on biryani, EMI, and a ₹10 balance" />
+      <div class="controls-row" style="margin-top: 12px;">
+        <button class="btn" id="generateScriptBtn">Generate 3 Chained Prompts</button>
+        <span class="status" id="scriptStatus"></span>
+      </div>
+
+      <div class="segment-box">
+        <label for="seg1Prompt">Segment 1 Prompt (Opening — ~8–10s, 9:16)</label>
+        <textarea id="seg1Prompt"></textarea>
+        <div class="controls-row" style="margin-top: 8px;">
+          <button class="btn secondary gen-img-btn" data-seg="1">Generate Scene 1 Image</button>
+          <button class="btn secondary gen-vid-btn" data-seg="1">Generate Clip 1 Video</button>
+        </div>
+        <img id="imgPreview1" class="char-preview" alt="Scene 1" />
+        <video id="vidPreview1" class="clip-player" controls></video>
+      </div>
+
+      <div class="segment-box">
+        <label for="seg2Prompt">Segment 2 Prompt (Escalation / Continuation — ~8–10s, 9:16)</label>
+        <textarea id="seg2Prompt"></textarea>
+        <div class="controls-row" style="margin-top: 8px;">
+          <button class="btn secondary gen-img-btn" data-seg="2">Generate Scene 2 Image</button>
+          <button class="btn secondary gen-vid-btn" data-seg="2">Generate Clip 2 Video</button>
+        </div>
+        <img id="imgPreview2" class="char-preview" alt="Scene 2" />
+        <video id="vidPreview2" class="clip-player" controls></video>
+      </div>
+
+      <div class="segment-box">
+        <label for="seg3Prompt">Segment 3 Prompt (Punchline / Continuation — ~8–10s, 9:16)</label>
+        <textarea id="seg3Prompt"></textarea>
+        <div class="controls-row" style="margin-top: 8px;">
+          <button class="btn secondary gen-img-btn" data-seg="3">Generate Scene 3 Image</button>
+          <button class="btn secondary gen-vid-btn" data-seg="3">Generate Clip 3 Video</button>
+        </div>
+        <img id="imgPreview3" class="char-preview" alt="Scene 3" />
+        <video id="vidPreview3" class="clip-player" controls></video>
+      </div>
+    </div>
+
+    <!-- Step 3: Stitch All 3 Clips Into ~25-30s Reel -->
+    <div class="glass">
+      <h2>3. Combine Segments Into One Continuous 9:16 Reel</h2>
+      <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0;">
+        Load all three generated clip URLs/files (or use the ones generated above) and merge them in your browser via FFmpeg.wasm.
+      </p>
+      <div class="grid-3">
+        <div>
+          <label>Clip 1 (.mp4)</label>
+          <input type="file" accept="video/mp4" id="mergeClip1" />
+        </div>
+        <div>
+          <label>Clip 2 (.mp4)</label>
+          <input type="file" accept="video/mp4" id="mergeClip2" />
+        </div>
+        <div>
+          <label>Clip 3 (.mp4)</label>
+          <input type="file" accept="video/mp4" id="mergeClip3" />
+        </div>
+      </div>
+      <div class="controls-row" style="margin-top: 12px;">
+        <button class="btn" id="stitchBtn">Stitch 3 Clips Into Final Reel</button>
+        <span class="status" id="stitchStatus">Ready to stitch.</span>
+      </div>
+      <video id="finalReelPlayer" class="clip-player" controls></video>
+    </div>
+  </div>
+
+  <script type="module">
+    import { FFmpeg } from 'https://esm.sh/@ffmpeg/ffmpeg@0.12.10';
+    import { fetchFile, toBlobURL } from 'https://esm.sh/@ffmpeg/util@0.12.1';
+
+    const state = {
+      portraits: { sarpanch: null, bujji: null, bava: null },
+      sceneImages: { 1: null, 2: null, 3: null },
+      clipBlobs: { 1: null, 2: null, 3: null },
+      lastInteractionId: null
+    };
+
+    // Theme & Light/Dark controls
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.documentElement.dataset.theme = btn.dataset.theme;
+      });
+    });
+
+    document.getElementById('modeToggle').addEventListener('click', () => {
+      const html = document.documentElement;
+      html.dataset.mode = html.dataset.mode === 'dark' ? 'light' : 'dark';
+    });
+
+    // Load & save keys locally
+    const geminiInput = document.getElementById('geminiKey');
+    const openaiInput = document.getElementById('openaiKey');
+    const keyStatus = document.getElementById('keyStatus');
+
+    geminiInput.value = localStorage.getItem('pp_gemini_key') || '';
+    openaiInput.value = localStorage.getItem('pp_openai_key') || '';
+
+    document.getElementById('saveKeysBtn').addEventListener('click', () => {
+      localStorage.setItem('pp_gemini_key', geminiInput.value.trim());
+      localStorage.setItem('pp_openai_key', openaiInput.value.trim());
+      keyStatus.textContent = 'Saved keys to browser localStorage.';
+    });
+
+    document.getElementById('clearKeysBtn').addEventListener('click', () => {
+      localStorage.removeItem('pp_gemini_key');
+      localStorage.removeItem('pp_openai_key');
+      geminiInput.value = '';
+      openaiInput.value = '';
+      keyStatus.textContent = 'Cleared saved keys from browser.';
+    });
+
+    // Portrait file reader -> base64
+    function bindPortrait(inputId, previewId, key) {
+      document.getElementById(inputId).addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = reader.result;
+          document.getElementById(previewId).src = dataUrl;
+          state.portraits[key] = {
+            mimeType: file.type || 'image/png',
+            base64: dataUrl.split(',')[1]
+          };
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    bindPortrait('sarpanchFile', 'sarpanchPreview', 'sarpanch');
+    bindPortrait('bujjiFile', 'bujjiPreview', 'bujji');
+    bindPortrait('bavaFile', 'bavaPreview', 'bava');
+
+    // Step 2A: Generate 3 Chained Prompts using 4 Locking Pillars
+    document.getElementById('generateScriptBtn').addEventListener('click', async () => {
+      const idea = document.getElementById('episodeIdea').value.trim();
+      const env = document.getElementById('envLock').value.trim();
+      const provider = document.getElementById('scriptProvider').value;
+      const statusEl = document.getElementById('scriptStatus');
+
+      const masterPrompt = `You are a Continuity Director for a vertical 9:16 Telugu toddler comedy Reel ("Pilla Panchayathi").
+Apply these Four Locking Pillars strictly across 3 sequential segments (each ~8-10s to chain into ~25-30s total):
+1. Character Lock: Chitti Sarpanch (3yo South Indian boy, curly dark hair, small forehead tilak, sunglasses on hair, white shirt, green-and-gold kanduva scarf); Bujji (3yo South Indian girl, two high ponytails, small black bindi, magenta-and-gold silk langa voni, sassy expression); Bava (3yo South Indian boy, messy curly hair, pastel blue checked shirt, dramatic/panicked expression).
+2. Environment Lock: ${env}
+3. Camera Continuation Lock: Segment 2 continues smoothly from Segment 1's ending camera angle/framing; Segment 3 continues smoothly from Segment 2's ending camera angle/framing.
+4. Action & Dialogue Beat: Give each segment one clear Telugu comedy beat with expressive facial motion.
+
+Episode Idea: ${idea}
+
+Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prompt string for 9:16 image/video generation).`;
+
+      statusEl.textContent = 'Generating 3 chained prompts...';
+
+      try {
+        let rawText = '';
+        if (provider === 'openai') {
+          const key = openaiInput.value.trim();
+          if (!key) throw new Error('Enter an OpenAI API key first.');
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              response_format: { type: 'json_object' },
+              messages: [{ role: 'user', content: masterPrompt }]
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || 'OpenAI request failed.');
+          rawText = data.choices[0].message.content;
+        } else {
+          const key = geminiInput.value.trim();
+          if (!key) throw new Error('Enter a Gemini API key first.');
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-hydrogen:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: masterPrompt }] }],
+              generationConfig: { responseMimeType: 'application/json' }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || 'Gemini request failed.');
+          rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
+        const parsed = JSON.parse(rawText);
+        document.getElementById('seg1Prompt').value = parsed.seg1 || '';
+        document.getElementById('seg2Prompt').value = parsed.seg2 || '';
+        document.getElementById('seg3Prompt').value = parsed.seg3 || '';
+        statusEl.textContent = 'Generated Segments 1, 2, and 3.';
+      } catch (err) {
+        statusEl.textContent = `Error: ${err.message}`;
+      }
+    });
+
+    // Step 2B: Generate 9:16 Scene Image with Character Portraits using Nano Banana 2.1
+    document.querySelectorAll('.gen-img-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const seg = btn.dataset.seg;
+        const promptText = document.getElementById(`seg${seg}Prompt`).value.trim();
+        const key = geminiInput.value.trim();
+        const statusEl = document.getElementById('scriptStatus');
+
+        if (!key) {
+          statusEl.textContent = 'Enter a Gemini API key first.';
+          return;
+        }
+        if (!promptText) {
+          statusEl.textContent = `Segment ${seg} prompt is empty.`;
+          return;
+        }
+
+        statusEl.textContent = `Generating Scene ${seg} (9:16)...`;
+
+        const parts = [];
+        for (const role of ['sarpanch', 'bujji', 'bava']) {
+          if (state.portraits[role]) {
+            parts.push({
+              inlineData: {
+                mimeType: state.portraits[role].mimeType,
+                data: state.portraits[role].base64
+              }
+            });
+          }
+        }
+        parts.push({ text: `Vertical 9:16 cinematic frame using the attached character portraits and exact continuity details: ${promptText}` });
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-2.1:generateContent?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ parts }],
+              generationConfig: {
+                responseModalities: ['IMAGE', 'TEXT'],
+                imageConfig: { aspectRatio: '9:16' }
+              }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || 'Image generation failed.');
+
+          const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+          if (!imgPart) throw new Error('No image returned in response.');
+
+          const src = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
+          document.getElementById(`imgPreview${seg}`).src = src;
+          state.sceneImages[seg] = {
+            mimeType: imgPart.inlineData.mimeType,
+            base64: imgPart.inlineData.data
+          };
+          statusEl.textContent = `Scene ${seg} image ready.`;
+        } catch (err) {
+          statusEl.textContent = `Scene ${seg} error: ${err.message}`;
+        }
+      });
+    });
+
+    // Step 2C: Generate Video Clip via Gemini Omni Flash (with multi-turn continuation)
+    document.querySelectorAll('.gen-vid-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const seg = btn.dataset.seg;
+        const promptText = document.getElementById(`seg${seg}Prompt`).value.trim();
+        const key = geminiInput.value.trim();
+        const statusEl = document.getElementById('scriptStatus');
+
+        if (!key) {
+          statusEl.textContent = 'Enter a Gemini API key first.';
+          return;
+        }
+        if (!promptText) {
+          statusEl.textContent = `Segment ${seg} prompt is empty.`;
+          return;
+        }
+
+        statusEl.textContent = `Requesting video clip ${seg} from Gemini Omni Flash...`;
+
+        const inputParts = [{ text: `${promptText} Duration around 8-10 seconds, vertical 9:16.` }];
+        if (state.sceneImages[seg]) {
+          inputParts.unshift({
+            inlineData: {
+              mimeType: state.sceneImages[seg].mimeType,
+              data: state.sceneImages[seg].base64
+            }
+          });
+        }
+
+        const payload = {
+          model: 'gemini-omni-1.2-flash',
+          input: inputParts
+        };
+        if (state.lastInteractionId && seg !== '1') {
+          payload.previous_interaction_id = state.lastInteractionId;
+        }
+
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(key)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error?.message || 'Video interaction request failed.');
+
+          if (data.id) state.lastInteractionId = data.id;
+
+          const videoOutput = (data.outputs || []).find(o => o.type === 'video' || o.mimeType?.startsWith('video/'));
+          if (videoOutput?.url) {
+            const player = document.getElementById(`vidPreview${seg}`);
+            player.src = videoOutput.url;
+            const blobResp = await fetch(videoOutput.url);
+            state.clipBlobs[seg] = await blobResp.blob();
+            statusEl.textContent = `Clip ${seg} video loaded.`;
+          } else {
+            statusEl.textContent = `Interaction started (ID: ${data.id || 'n/a'}). Check response outputs or poll if async.`;
+          }
+        } catch (err) {
+          statusEl.textContent = `Clip ${seg} error: ${err.message}`;
+        }
+      });
+    });
+
+    // Step 3: Stitch 3 MP4 clips with FFmpeg.wasm
+    document.getElementById('stitchBtn').addEventListener('click', async () => {
+      const stitchStatus = document.getElementById('stitchStatus');
+      try {
+        const files = [];
+        for (let i = 1; i <= 3; i++) {
+          const picked = document.getElementById(`mergeClip${i}`).files?.[0];
+          if (picked) {
+            files.push(picked);
+          } else if (state.clipBlobs[i]) {
+            files.push(state.clipBlobs[i]);
+          } else {
+            throw new Error(`Missing Clip ${i}. Upload or generate all 3 clips first.`);
+          }
+        }
+
+        stitchStatus.textContent = 'Loading FFmpeg.wasm in browser...';
+        const ffmpeg = new FFmpeg();
+        const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/esm';
+        await ffmpeg.load({
+          coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
+          wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm')
+        });
+
+        for (let i = 0; i < 3; i++) {
+          await ffmpeg.writeFile(`clip${i + 1}.mp4`, await fetchFile(files[i]));
+        }
+        await ffmpeg.writeFile(
+          'list.txt',
+          "file 'clip1.mp4'\nfile 'clip2.mp4'\nfile 'clip3.mp4'\n"
+        );
+
+        stitchStatus.textContent = 'Stitching 3 clips into final 9:16 Reel...';
+        await ffmpeg.exec([
+          '-f', 'concat', '-safe', '0', '-i', 'list.txt',
+          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
+          '-c:a', 'aac', 'final_reel.mp4'
+        ]);
+
+        const outData = await ffmpeg.readFile('final_reel.mp4');
+        const outBlob = new Blob([outData.buffer], { type: 'video/mp4' });
+        const outUrl = URL.createObjectURL(outBlob);
+        const player = document.getElementById('finalReelPlayer');
+        player.src = outUrl;
+
+        const dl = document.createElement('a');
+        dl.href = outUrl;
+        dl.download = 'pilla_panchayathi_ep1.mp4';
+        dl.textContent = 'Download Final Reel (.mp4)';
+        dl.style.marginLeft = '12px';
+        dl.style.color = 'var(--accent)';
+        stitchStatus.innerHTML = 'Done! ';
+        stitchStatus.appendChild(dl);
+      } catch (err) {
+        stitchStatus.textContent = `Stitch error: ${err.message}`;
+      }
+    });
+  </script>
+</body>
+</html>
