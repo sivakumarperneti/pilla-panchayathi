@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilla Panchayathi — Continuity Reel Studio</title>
+  <title>Pilla Panchayathi — Solo-Cut Continuity Studio</title>
   <style>
     :root {
       --accent: #10b981;
@@ -108,12 +108,6 @@
       font-size: 1.05rem;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -142,7 +136,7 @@
     }
 
     textarea {
-      min-height: 92px;
+      min-height: 104px;
       resize: vertical;
     }
 
@@ -162,11 +156,6 @@
       color: var(--text);
       border: 1px solid var(--panel-border);
       font-weight: 600;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
     }
 
     .char-card {
@@ -216,8 +205,8 @@
     <!-- Top Bar & Theme/Mode Switchers -->
     <div class="glass topbar">
       <div class="title">
-        <h1>Pilla Panchayathi — 9:16 Continuity Studio</h1>
-        <p>4-Pillar Script Lock • Character Portraits • Scene Stills • Multi-Clip Chain & Stitch</p>
+        <h1>Pilla Panchayathi — Solo-Cut Continuity Studio</h1>
+        <p>One Character Per Shot • Front-Facing Locked Framing • Exact Dialogue Ownership • Browser Stitch</p>
       </div>
       <div class="controls-row">
         <button class="pill theme-btn active" data-theme="emerald">Emerald</button>
@@ -255,47 +244,48 @@
       </div>
     </div>
 
-    <!-- Step 1: Locked Cast & Environment -->
+    <!-- Step 1: Locked Solo Cast & Environment -->
     <div class="glass">
-      <h2>1. Cast & Environment Lock (Four Locking Pillars)</h2>
+      <h2>1. Solo Character & Environment Lock</h2>
       <div class="grid-3">
         <div class="char-card">
-          <label>Chitti Sarpanch Portrait</label>
+          <label>Chitti Sarpanch Portrait (Solo Cut 1)</label>
           <input type="file" accept="image/*" id="sarpanchFile" />
           <img id="sarpanchPreview" class="char-preview" alt="Sarpanch preview" />
         </div>
         <div class="char-card">
-          <label>Bujji Portrait</label>
+          <label>Bujji Portrait (Solo Cut 2)</label>
           <input type="file" accept="image/*" id="bujjiFile" />
           <img id="bujjiPreview" class="char-preview" alt="Bujji preview" />
         </div>
         <div class="char-card">
-          <label>Bava Portrait</label>
+          <label>Bava Portrait (Solo Cut 3)</label>
           <input type="file" accept="image/*" id="bavaFile" />
           <img id="bavaPreview" class="char-preview" alt="Bava preview" />
         </div>
       </div>
       <div style="margin-top: 14px;">
-        <label for="envLock">Environment & Continuity Lock (Pillar 2 & 3)</label>
-        <textarea id="envLock">Sunny Telugu village rachabanda under a massive banyan tree in warm morning light, wooden table with a gavel, vertical 9:16 framing. Each clip continues seamlessly from the previous shot's ending camera angle, lighting, and character state without snapping or resetting outfits.</textarea>
+        <label for="envLock">Shared Environment & Front-Facing Camera Rule</label>
+        <textarea id="envLock">Sunny Telugu village rachabanda under a massive banyan tree in warm morning light, wooden table with a gavel, vertical 9:16 framing. Each clip features ONLY ONE character in a front-facing medium close-up with camera locked straight ahead (no side turns or multiple speaking characters in one shot), keeping lighting and background consistent across cuts.</textarea>
       </div>
     </div>
 
-    <!-- Step 2: Episode Idea -> 3 Sequential Prompts -->
+    <!-- Step 2: Episode Idea -> 3 Solo-Cut Prompts -->
     <div class="glass">
-      <h2>2. Generate 3-Part Continuous Script & Prompts</h2>
+      <h2>2. Generate 3 Solo-Cut Front-Facing Prompts</h2>
       <label for="episodeIdea">Episode Topic / Telugu Comedy Idea</label>
       <input type="text" id="episodeIdea" value="Salary credited in the morning and vanished in 5 minutes on biryani, EMI, and a ₹10 balance" />
       <div class="controls-row" style="margin-top: 12px;">
-        <button class="btn" id="generateScriptBtn">Generate 3 Chained Prompts</button>
+        <button class="btn" id="generateSoloPromptsBtn">Generate 3 Solo-Cut Prompts</button>
         <span class="status" id="scriptStatus"></span>
       </div>
 
       <div class="segment-box">
-        <label for="seg1Prompt">Segment 1 Prompt (Opening — ~8–10s, 9:16)</label>
+        <label for="seg1Prompt">Solo Cut 1 — Chitti Sarpanch Alone (Front-Facing, ~8s, 9:16)</label>
         <textarea id="seg1Prompt"></textarea>
         <div class="controls-row" style="margin-top: 8px;">
-          <button class="btn secondary gen-img-btn" data-seg="1">Generate Scene 1 Image</button>
+          <button class="btn secondary copy-btn" data-target="seg1Prompt">Copy Prompt 1</button>
+          <button class="btn secondary gen-img-btn" data-seg="1" data-role="sarpanch">Generate Scene 1 Image</button>
           <button class="btn secondary gen-vid-btn" data-seg="1">Generate Clip 1 Video</button>
         </div>
         <img id="imgPreview1" class="char-preview" alt="Scene 1" />
@@ -303,10 +293,11 @@
       </div>
 
       <div class="segment-box">
-        <label for="seg2Prompt">Segment 2 Prompt (Escalation / Continuation — ~8–10s, 9:16)</label>
+        <label for="seg2Prompt">Solo Cut 2 — Bujji Alone (Front-Facing, ~8s, 9:16)</label>
         <textarea id="seg2Prompt"></textarea>
         <div class="controls-row" style="margin-top: 8px;">
-          <button class="btn secondary gen-img-btn" data-seg="2">Generate Scene 2 Image</button>
+          <button class="btn secondary copy-btn" data-target="seg2Prompt">Copy Prompt 2</button>
+          <button class="btn secondary gen-img-btn" data-seg="2" data-role="bujji">Generate Scene 2 Image</button>
           <button class="btn secondary gen-vid-btn" data-seg="2">Generate Clip 2 Video</button>
         </div>
         <img id="imgPreview2" class="char-preview" alt="Scene 2" />
@@ -314,10 +305,11 @@
       </div>
 
       <div class="segment-box">
-        <label for="seg3Prompt">Segment 3 Prompt (Punchline / Continuation — ~8–10s, 9:16)</label>
+        <label for="seg3Prompt">Solo Cut 3 — Bava Alone (Front-Facing, ~8s, 9:16)</label>
         <textarea id="seg3Prompt"></textarea>
         <div class="controls-row" style="margin-top: 8px;">
-          <button class="btn secondary gen-img-btn" data-seg="3">Generate Scene 3 Image</button>
+          <button class="btn secondary copy-btn" data-target="seg3Prompt">Copy Prompt 3</button>
+          <button class="btn secondary gen-img-btn" data-seg="3" data-role="bava">Generate Scene 3 Image</button>
           <button class="btn secondary gen-vid-btn" data-seg="3">Generate Clip 3 Video</button>
         </div>
         <img id="imgPreview3" class="char-preview" alt="Scene 3" />
@@ -325,28 +317,28 @@
       </div>
     </div>
 
-    <!-- Step 3: Stitch All 3 Clips Into ~25-30s Reel -->
+    <!-- Step 3: Stitch All 3 Solo Clips Into One Reel -->
     <div class="glass">
-      <h2>3. Combine Segments Into One Continuous 9:16 Reel</h2>
+      <h2>3. Stitch Solo Clips Into One 9:16 Reel</h2>
       <p style="color: var(--muted); font-size: 0.88rem; margin-top: 0;">
-        Load all three generated clip URLs/files (or use the ones generated above) and merge them in your browser via FFmpeg.wasm.
+        Upload or use your three solo `.mp4` clips (Sarpanch → Bujji → Bava) and stitch them into one continuous Reel in your browser via FFmpeg.wasm.
       </p>
       <div class="grid-3">
         <div>
-          <label>Clip 1 (.mp4)</label>
+          <label>Solo Clip 1 — Sarpanch (.mp4)</label>
           <input type="file" accept="video/mp4" id="mergeClip1" />
         </div>
         <div>
-          <label>Clip 2 (.mp4)</label>
+          <label>Solo Clip 2 — Bujji (.mp4)</label>
           <input type="file" accept="video/mp4" id="mergeClip2" />
         </div>
         <div>
-          <label>Clip 3 (.mp4)</label>
+          <label>Solo Clip 3 — Bava (.mp4)</label>
           <input type="file" accept="video/mp4" id="mergeClip3" />
         </div>
       </div>
       <div class="controls-row" style="margin-top: 12px;">
-        <button class="btn" id="stitchBtn">Stitch 3 Clips Into Final Reel</button>
+        <button class="btn" id="stitchBtn">Stitch 3 Solo Clips Into Final Reel</button>
         <span class="status" id="stitchStatus">Ready to stitch.</span>
       </div>
       <video id="finalReelPlayer" class="clip-player" controls></video>
@@ -360,8 +352,7 @@
     const state = {
       portraits: { sarpanch: null, bujji: null, bava: null },
       sceneImages: { 1: null, 2: null, 3: null },
-      clipBlobs: { 1: null, 2: null, 3: null },
-      lastInteractionId: null
+      clipBlobs: { 1: null, 2: null, 3: null }
     };
 
     // Theme & Light/Dark controls
@@ -378,7 +369,7 @@
       html.dataset.mode = html.dataset.mode === 'dark' ? 'light' : 'dark';
     });
 
-    // Load & save keys locally
+    // Local API keys
     const geminiInput = document.getElementById('geminiKey');
     const openaiInput = document.getElementById('openaiKey');
     const keyStatus = document.getElementById('keyStatus');
@@ -400,7 +391,17 @@
       keyStatus.textContent = 'Cleared saved keys from browser.';
     });
 
-    // Portrait file reader -> base64
+    // Copy buttons
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.target);
+        navigator.clipboard?.writeText(el.value);
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = btn.textContent.replace('Copied!', '').trim() || 'Copy Prompt'; }, 1200);
+      });
+    });
+
+    // Portrait file reader
     function bindPortrait(inputId, previewId, key) {
       document.getElementById(inputId).addEventListener('change', (e) => {
         const file = e.target.files?.[0];
@@ -422,25 +423,29 @@
     bindPortrait('bujjiFile', 'bujjiPreview', 'bujji');
     bindPortrait('bavaFile', 'bavaPreview', 'bava');
 
-    // Step 2A: Generate 3 Chained Prompts using 4 Locking Pillars
-    document.getElementById('generateScriptBtn').addEventListener('click', async () => {
+    // Generate 3 Solo-Cut Front-Facing Prompts (One character per shot)
+    document.getElementById('generateSoloPromptsBtn').addEventListener('click', async () => {
       const idea = document.getElementById('episodeIdea').value.trim();
       const env = document.getElementById('envLock').value.trim();
       const provider = document.getElementById('scriptProvider').value;
       const statusEl = document.getElementById('scriptStatus');
 
-      const masterPrompt = `You are a Continuity Director for a vertical 9:16 Telugu toddler comedy Reel ("Pilla Panchayathi").
-Apply these Four Locking Pillars strictly across 3 sequential segments (each ~8-10s to chain into ~25-30s total):
-1. Character Lock: Chitti Sarpanch (3yo South Indian boy, curly dark hair, small forehead tilak, sunglasses on hair, white shirt, green-and-gold kanduva scarf); Bujji (3yo South Indian girl, two high ponytails, small black bindi, magenta-and-gold silk langa voni, sassy expression); Bava (3yo South Indian boy, messy curly hair, pastel blue checked shirt, dramatic/panicked expression).
-2. Environment Lock: ${env}
-3. Camera Continuation Lock: Segment 2 continues smoothly from Segment 1's ending camera angle/framing; Segment 3 continues smoothly from Segment 2's ending camera angle/framing.
-4. Action & Dialogue Beat: Give each segment one clear Telugu comedy beat with expressive facial motion.
+      const soloDirectorPrompt = `You are a Continuity Director for a vertical 9:16 Telugu toddler comedy Reel ("Pilla Panchayathi").
+CRITICAL SOLO-CUT RULES:
+- Never put multiple characters in the same shot. Each segment MUST feature ONLY ONE character alone in a front-facing medium close-up with camera locked straight ahead (no side-profile turns, no dynamic props moving on/off head or eyes).
+- Keep each character's Telugu spoken line short, punchy (max 8-10 Telugu words), natural, and clearly assigned so no character's dialogue vanishes or swaps.
+- Keep the shared environment and warm morning lighting consistent across all 3 solo cuts: ${env}
+
+Cast Locks:
+- seg1 (ONLY Chitti Sarpanch alone): South Indian boy, curly dark hair, small forehead tilak, crisp white shirt, green-and-gold kanduva scarf draped neatly over shoulder (no sunglasses on head/eyes).
+- seg2 (ONLY Bujji alone): South Indian girl, two high ponytails, tiny black bindi, magenta-and-gold silk pattu langa voni.
+- seg3 (ONLY Bava alone): South Indian boy, messy curly dark hair, pastel blue checked shirt, dramatic panicked comedy expression.
 
 Episode Idea: ${idea}
 
-Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prompt string for 9:16 image/video generation).`;
+Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a standalone solo-cut front-facing 9:16 prompt including the character's exact short Telugu dialogue).`;
 
-      statusEl.textContent = 'Generating 3 chained prompts...';
+      statusEl.textContent = 'Generating solo-cut front-facing prompts...';
 
       try {
         let rawText = '';
@@ -453,7 +458,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
             body: JSON.stringify({
               model: 'gpt-4o-mini',
               response_format: { type: 'json_object' },
-              messages: [{ role: 'user', content: masterPrompt }]
+              messages: [{ role: 'user', content: soloDirectorPrompt }]
             })
           });
           const data = await res.json();
@@ -466,7 +471,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: masterPrompt }] }],
+              contents: [{ parts: [{ text: soloDirectorPrompt }] }],
               generationConfig: { responseMimeType: 'application/json' }
             })
           });
@@ -479,16 +484,17 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
         document.getElementById('seg1Prompt').value = parsed.seg1 || '';
         document.getElementById('seg2Prompt').value = parsed.seg2 || '';
         document.getElementById('seg3Prompt').value = parsed.seg3 || '';
-        statusEl.textContent = 'Generated Segments 1, 2, and 3.';
+        statusEl.textContent = 'Generated 3 solo-cut front-facing prompts (Sarpanch, Bujji, Bava).';
       } catch (err) {
         statusEl.textContent = `Error: ${err.message}`;
       }
     });
 
-    // Step 2B: Generate 9:16 Scene Image with Character Portraits using Nano Banana 2.1
+    // Generate solo scene image with that segment's character portrait
     document.querySelectorAll('.gen-img-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const seg = btn.dataset.seg;
+        const role = btn.dataset.role;
         const promptText = document.getElementById(`seg${seg}Prompt`).value.trim();
         const key = geminiInput.value.trim();
         const statusEl = document.getElementById('scriptStatus');
@@ -498,24 +504,24 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           return;
         }
         if (!promptText) {
-          statusEl.textContent = `Segment ${seg} prompt is empty.`;
+          statusEl.textContent = `Prompt ${seg} is empty.`;
           return;
         }
 
-        statusEl.textContent = `Generating Scene ${seg} (9:16)...`;
+        statusEl.textContent = `Generating Solo Scene ${seg} (${role}, front-facing 9:16)...`;
 
         const parts = [];
-        for (const role of ['sarpanch', 'bujji', 'bava']) {
-          if (state.portraits[role]) {
-            parts.push({
-              inlineData: {
-                mimeType: state.portraits[role].mimeType,
-                data: state.portraits[role].base64
-              }
-            });
-          }
+        if (state.portraits[role]) {
+          parts.push({
+            inlineData: {
+              mimeType: state.portraits[role].mimeType,
+              data: state.portraits[role].base64
+            }
+          });
         }
-        parts.push({ text: `Vertical 9:16 cinematic frame using the attached character portraits and exact continuity details: ${promptText}` });
+        parts.push({
+          text: `Vertical 9:16 front-facing solo character shot with ONLY this single character in frame, camera locked straight ahead, no side turns, no other characters: ${promptText}`
+        });
 
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-nano-banana-2.1:generateContent?key=${encodeURIComponent(key)}`, {
@@ -533,7 +539,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           if (!res.ok) throw new Error(data.error?.message || 'Image generation failed.');
 
           const imgPart = data.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
-          if (!imgPart) throw new Error('No image returned in response.');
+          if (!imgPart) throw new Error('No image returned.');
 
           const src = `data:${imgPart.inlineData.mimeType};base64,${imgPart.inlineData.data}`;
           document.getElementById(`imgPreview${seg}`).src = src;
@@ -541,14 +547,14 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
             mimeType: imgPart.inlineData.mimeType,
             base64: imgPart.inlineData.data
           };
-          statusEl.textContent = `Scene ${seg} image ready.`;
+          statusEl.textContent = `Solo Scene ${seg} image ready.`;
         } catch (err) {
           statusEl.textContent = `Scene ${seg} error: ${err.message}`;
         }
       });
     });
 
-    // Step 2C: Generate Video Clip via Gemini Omni Flash (with multi-turn continuation)
+    // Generate solo video clip via Gemini Omni Flash (standalone solo shot)
     document.querySelectorAll('.gen-vid-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const seg = btn.dataset.seg;
@@ -561,13 +567,15 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           return;
         }
         if (!promptText) {
-          statusEl.textContent = `Segment ${seg} prompt is empty.`;
+          statusEl.textContent = `Prompt ${seg} is empty.`;
           return;
         }
 
-        statusEl.textContent = `Requesting video clip ${seg} from Gemini Omni Flash...`;
+        statusEl.textContent = `Requesting solo video clip ${seg} from Gemini Omni Flash...`;
 
-        const inputParts = [{ text: `${promptText} Duration around 8-10 seconds, vertical 9:16.` }];
+        const inputParts = [{
+          text: `Standalone front-facing solo character clip (~8s, vertical 9:16). Only one character speaks in frame, camera locked straight ahead, no side turns: ${promptText}`
+        }];
         if (state.sceneImages[seg]) {
           inputParts.unshift({
             inlineData: {
@@ -577,24 +585,17 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           });
         }
 
-        const payload = {
-          model: 'gemini-omni-1.2-flash',
-          input: inputParts
-        };
-        if (state.lastInteractionId && seg !== '1') {
-          payload.previous_interaction_id = state.lastInteractionId;
-        }
-
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              model: 'gemini-omni-1.2-flash',
+              input: inputParts
+            })
           });
           const data = await res.json();
           if (!res.ok) throw new Error(data.error?.message || 'Video interaction request failed.');
-
-          if (data.id) state.lastInteractionId = data.id;
 
           const videoOutput = (data.outputs || []).find(o => o.type === 'video' || o.mimeType?.startsWith('video/'));
           if (videoOutput?.url) {
@@ -602,9 +603,9 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
             player.src = videoOutput.url;
             const blobResp = await fetch(videoOutput.url);
             state.clipBlobs[seg] = await blobResp.blob();
-            statusEl.textContent = `Clip ${seg} video loaded.`;
+            statusEl.textContent = `Solo Clip ${seg} loaded.`;
           } else {
-            statusEl.textContent = `Interaction started (ID: ${data.id || 'n/a'}). Check response outputs or poll if async.`;
+            statusEl.textContent = `Interaction started (ID: ${data.id || 'n/a'}).`;
           }
         } catch (err) {
           statusEl.textContent = `Clip ${seg} error: ${err.message}`;
@@ -612,7 +613,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
       });
     });
 
-    // Step 3: Stitch 3 MP4 clips with FFmpeg.wasm
+    // Stitch 3 solo MP4 clips with FFmpeg.wasm
     document.getElementById('stitchBtn').addEventListener('click', async () => {
       const stitchStatus = document.getElementById('stitchStatus');
       try {
@@ -624,7 +625,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           } else if (state.clipBlobs[i]) {
             files.push(state.clipBlobs[i]);
           } else {
-            throw new Error(`Missing Clip ${i}. Upload or generate all 3 clips first.`);
+            throw new Error(`Missing Solo Clip ${i}. Upload or generate all 3 clips first.`);
           }
         }
 
@@ -644,7 +645,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
           "file 'clip1.mp4'\nfile 'clip2.mp4'\nfile 'clip3.mp4'\n"
         );
 
-        stitchStatus.textContent = 'Stitching 3 clips into final 9:16 Reel...';
+        stitchStatus.textContent = 'Stitching solo cuts into final 9:16 Reel...';
         await ffmpeg.exec([
           '-f', 'concat', '-safe', '0', '-i', 'list.txt',
           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22',
@@ -659,7 +660,7 @@ Return STRICT JSON with keys "seg1", "seg2", "seg3" (each a single detailed prom
 
         const dl = document.createElement('a');
         dl.href = outUrl;
-        dl.download = 'pilla_panchayathi_ep1.mp4';
+        dl.download = 'pilla_panchayathi_solo_reel.mp4';
         dl.textContent = 'Download Final Reel (.mp4)';
         dl.style.marginLeft = '12px';
         dl.style.color = 'var(--accent)';
